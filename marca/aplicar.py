@@ -60,6 +60,7 @@ cambiar(K + 'BootReceiver.kt', ('"RustDesk is Open"', f'"{NOMBRE} está abierto"
 cambiar('flutter/lib/desktop/widgets/tabbar_widget.dart', ('"RustDesk",', f'"{NOMBRE}",', 1))
 cambiar('flutter/lib/desktop/pages/desktop_setting_page.dart', ("'https://rustdesk.com/privacy.html'", f"'{REPO}#privacidad'", 1), ("'https://rustdesk.com'", f"'{REPO}'", 1), ('0xFF2c8cff', '0xFF5A3CC0', 1))
 cambiar('flutter/lib/desktop/pages/install_page.dart', ("'https://rustdesk.com/privacy.html'", f"'{REPO}#privacidad'", 2))
+cambiar('flutter/lib/desktop/pages/desktop_home_page.dart', ('Color.fromARGB(255, 226, 66, 188)', 'Color(0xFF5A3CC0)', 1), ('Color.fromARGB(255, 244, 114, 124)', 'Color(0xFF39237A)', 1))
 corto = REPO.replace('https://', '')
 cambiar('flutter/lib/mobile/pages/settings_page.dart', ("'https://rustdesk.com/privacy.html'", f"'{REPO}#privacidad'", 1), ("'https://rustdesk.com/'", f"'{REPO}'", 2), ("Text('rustdesk.com'", f"Text('{corto}'", 2))
 cambiar('flutter/lib/common.dart', ('Color(0xFF0071FF)', 'Color(0xFF5A3CC0)', 1), ('Color(0x770071FF)', 'Color(0x775A3CC0)', 1), ('Color(0xAA0071FF)', 'Color(0xAA5A3CC0)', 1), ('Color(0xFF2C8CFF)', 'Color(0xFF5A3CC0)', 2))
