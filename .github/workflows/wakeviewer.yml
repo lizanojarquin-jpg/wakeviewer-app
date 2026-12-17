@@ -125,6 +125,26 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      - name: Proveer unzip
+        # La imagen de Windows ya no trae unzip en Git Bash y flutter-action lo necesita.
+        # Se usa el tar de Windows. Admite: unzip [-q] [-o] archivo.zip -d carpeta
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/unzip-bin"
+          cat > "$RUNNER_TEMP/unzip-bin/unzip" <<'FIN'
+          #!/usr/bin/env bash
+          set -e
+          destino=. ; archivo=
+          while [ $# -gt 0 ]; do
+            case "$1" in -d) destino="$2"; shift ;; -*) ;; *) archivo="$1" ;; esac
+            shift
+          done
+          mkdir -p "$destino"
+          /c/Windows/System32/tar.exe -xf "$(cygpath -w "$archivo")" -C "$(cygpath -w "$destino")"
+          FIN
+          chmod +x "$RUNNER_TEMP/unzip-bin/unzip"
+          cygpath -w "$RUNNER_TEMP/unzip-bin" >> "$GITHUB_PATH"
+
       - name: Install flutter
         id: flutter
         # arm64 builds with FLUTTER_WINDOWS_ARM_VERSION (>=3.44); x64 stays on FLUTTER_VERSION.
